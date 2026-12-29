@@ -1,0 +1,330 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checked Pouzet.Basic
+Checked Pouzet.SAdefs
+Checked Pouzet.Lower
+Checked Pouzet.ScaleFiber
+Checked Pouzet.ScaleFive
+Checked Transversal.Generic
+Checked Transversal.MatchUtil
+Checked Pouzet.LinkProd
+Checked Pouzet.Peel
+Checked Pouzet.SetAlg
+Checked Pouzet.ScaleKernel
+Checked Pouzet.Annihilator
+Checked Pouzet.Link
+Checked Pouzet.ScaleSupport
+Checked Transversal.TopPower
+Checked Transversal.Combine
+Checked Pouzet.ScaleClosure
+Checked Transversal.LinkMatching
+Checked Pouzet
+Checked Transversal.Sharp
+Checked Transversal.FixedDegree
+Checked Transversal.Outside
+Checked Transversal.LinearTail
+Checked Transversal.QuadCover
+Checked Transversal.QuadPair
+Checked Transversal.Optimal
+Checked Transversal.Numerical
+Checked Transversal
+Pouzet.Lower.attain propext, Classical.choice, Quot.sound
+Pouzet.Lower.card_row propext, Classical.choice, Quot.sound
+Pouzet.Lower.f_ne propext, Classical.choice, Quot.sound
+Pouzet.Lower.f_nonzero propext, Classical.choice, Quot.sound
+Pouzet.Lower.g_nonzero propext, Classical.choice, Quot.sound
+Pouzet.Lower.g_row propext, Classical.choice, Quot.sound
+Pouzet.Lower.mem_row propext, Classical.choice, Quot.sound
+Pouzet.Lower.product_local propext, Classical.choice, Quot.sound
+Pouzet.Lower.product_zero propext, Classical.choice, Quot.sound
+Pouzet.Lower.pure_f propext, Classical.choice, Quot.sound
+Pouzet.Lower.pure_g propext, Classical.choice, Quot.sound
+Pouzet.Lower.row_full propext, Classical.choice, Quot.sound
+Pouzet.Lower.row_many propext, Classical.choice, Quot.sound
+Pouzet.Lower.section_f propext, Classical.choice, Quot.sound
+Pouzet.Lower.size_cover propext, Classical.choice, Quot.sound
+Pouzet.Lower.sum_weight propext, Classical.choice, Quot.sound
+Pouzet.Lower.w_cancel propext, Classical.choice, Quot.sound
+Pouzet.Lower.w_ne propext, Classical.choice, Quot.sound
+Pouzet.SA.annihilator propext, Classical.choice, Quot.sound
+Pouzet.SA.annihilator_at propext, Classical.choice, Quot.sound
+Pouzet.SA.at_empty propext, Classical.choice, Quot.sound
+Pouzet.SA.clip_extends propext, Classical.choice, Quot.sound
+Pouzet.SA.clip_join propext, Classical.choice, Quot.sound
+Pouzet.SA.clip_mul propext, Classical.choice, Quot.sound
+Pouzet.SA.clip_pow propext, Classical.choice, Quot.sound
+Pouzet.SA.combineLinks propext, Classical.choice, Quot.sound
+Pouzet.SA.completeCover propext, Classical.choice, Quot.sound
+Pouzet.SA.completionLink propext, Classical.choice, Quot.sound
+Pouzet.SA.coverFromMatching propext, Classical.choice, Quot.sound
+Pouzet.SA.coverOfClip propext, Classical.choice, Quot.sound
+Pouzet.SA.fixedDegree propext, Classical.choice, Quot.sound
+Pouzet.SA.hitCount propext, Classical.choice, Quot.sound
+Pouzet.SA.insideCount propext, Classical.choice, Quot.sound
+Pouzet.SA.jointClip propext, Classical.choice, Quot.sound
+Pouzet.SA.linearCoeff propext, Classical.choice, Quot.sound
+Pouzet.SA.linearNilMatching propext, Classical.choice, Quot.sound
+Pouzet.SA.linearTail propext, Classical.choice, Quot.sound
+Pouzet.SA.link_mul propext, Classical.choice, Quot.sound
+Pouzet.SA.link_mul_minimal propext, Classical.choice, Quot.sound
+Pouzet.SA.link_pow propext, Classical.choice, Quot.sound
+Pouzet.SA.markOutside propext, Classical.choice, Quot.sound
+Pouzet.SA.minimalForF propext, Classical.choice, Quot.sound
+Pouzet.SA.mul_assoc propext, Classical.choice, Quot.sound
+Pouzet.SA.mul_comm propext, Classical.choice, Quot.sound
+Pouzet.SA.mul_sum propext, Classical.choice, Quot.sound
+Pouzet.SA.mul_zero propext, Classical.choice, Quot.sound
+Pouzet.SA.outsideCount propext, Classical.choice, Quot.sound
+Pouzet.SA.packing propext, Classical.choice, Quot.sound
+Pouzet.SA.posdeg propext, Classical.choice, Quot.sound
+Pouzet.SA.pow_add propext, Classical.choice, Quot.sound
+Pouzet.SA.pow_one propext, Classical.choice, Quot.sound
+Pouzet.SA.pow_zero_mul propext, Classical.choice, Quot.sound
+Pouzet.SA.pureCut propext, Classical.choice, Quot.sound
+Pouzet.SA.pure_deriv propext, Classical.choice, Quot.sound
+Pouzet.SA.pure_mul propext, Classical.choice, Quot.sound
+Pouzet.SA.pure_pow propext, Classical.choice, Quot.sound
+Pouzet.SA.quadFirstFive propext, Classical.choice, Quot.sound
+Pouzet.SA.quadOff propext, Classical.choice, Quot.sound
+Pouzet.SA.quadTopCover propext, Classical.choice, Quot.sound
+Pouzet.SA.sixBound propext, Classical.choice, Quot.sound
+Pouzet.SA.topPower propext, Classical.choice, Quot.sound
+Pouzet.SA.zero_mul propext, Classical.choice, Quot.sound
+Pouzet.Scale.Pattern.card propext, Classical.choice, Quot.sound
+Pouzet.Scale.Pattern.unique propext, Classical.choice, Quot.sound
+Pouzet.Scale.assemble_fiber propext, Classical.choice, Quot.sound
+Pouzet.Scale.atom_prod propext, Classical.choice, Quot.sound
+Pouzet.Scale.blocksEdge propext, Classical.choice, Quot.sound
+Pouzet.Scale.blocksSharp propext, Classical.choice, Quot.sound
+Pouzet.Scale.blocksSupport propext, Classical.choice, Quot.sound
+Pouzet.Scale.blocksTop propext, Classical.choice, Quot.sound
+Pouzet.Scale.card_assemble propext, Classical.choice, Quot.sound
+Pouzet.Scale.card_fiber propext, Classical.choice, Quot.sound
+Pouzet.Scale.cost propext, Classical.choice, Quot.sound
+Pouzet.Scale.covers_in propext, Classical.choice, Quot.sound
+Pouzet.Scale.covers_out propext, Classical.choice, Quot.sound
+Pouzet.Scale.fiber_assemble propext, Classical.choice, Quot.sound
+Pouzet.Scale.fiber_sdiff propext, Classical.choice, Quot.sound
+Pouzet.Scale.ker_ne_iff propext, Classical.choice, Quot.sound
+Pouzet.Scale.ker_prod propext, Classical.choice, Quot.sound
+Pouzet.Scale.mem_assemble propext, Classical.choice, Quot.sound
+Pouzet.Scale.mem_fiber propext, Classical.choice, Quot.sound
+Pouzet.Scale.misses propext, Classical.choice, Quot.sound
+Pouzet.Scale.onesPure propext, Quot.sound
+Pouzet.Scale.power_factor propext, Classical.choice, Quot.sound
+Pouzet.Scale.q_nonzero propext, Classical.choice, Quot.sound
+Pouzet.Scale.q_square_zero propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_ne_zero propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_nonzero propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_pow propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_prod propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_pure propext, Classical.choice, Quot.sound
+Pouzet.Scale.subst_zero propext, Classical.choice, Quot.sound
+Pouzet.atLeastTwice propext, Classical.choice, Quot.sound
+Pouzet.degreeOne propext, Classical.choice, Quot.sound
+Pouzet.exactQuadratic propext, Classical.choice, Quot.sound
+Pouzet.factors none
+Pouzet.generic_annihilator propext, Classical.choice, Quot.sound
+Pouzet.generic_combination propext, Classical.choice, Quot.sound
+Pouzet.leastNat propext, Classical.choice, Quot.sound
+Pouzet.linearGeneral propext, Classical.choice, Quot.sound
+Pouzet.linearOrder propext, Classical.choice, Quot.sound
+Pouzet.linearQuadratic propext, Classical.choice, Quot.sound
+Pouzet.linearTheta propext, Classical.choice, Quot.sound
+Pouzet.pouzetLower propext, Classical.choice, Quot.sound
+Pouzet.quadSharp propext, Classical.choice, Quot.sound
+Pouzet.quadUpper propext, Classical.choice, Quot.sound
+Pouzet.root_closure propext, Classical.choice, Quot.sound
+Pouzet.tauSymm propext, Classical.choice, Quot.sound
+Pouzet.uniformExists propext, Classical.choice, Quot.sound
+Pouzet.uniformLinear propext, Classical.choice, Quot.sound
+Passed 28 modules and 110 distinct axiom reports.
+def Pouzet.Pure.{u_1, u_2} : {α : Type u_1} → {K : Type u_2} → [Field K] → ℕ → (Finset α → K) → Prop :=
+fun {α} {K} [Field K] m f => ∀ (s : Finset α), f s ≠ 0 → s.card = m
+def Pouzet.ZeroProd.{u_1, u_2} : {α : Type u_1} →
+  {K : Type u_2} → [Field K] → [DecidableEq α] → (Finset α → K) → (Finset α → K) → Prop :=
+fun {α} {K} [Field K] [DecidableEq α] f g => ∀ (s : Finset α), ∑ t ∈ s.powerset, f t * g (s \ t) = 0
+def Pouzet.Covers.{u_1, u_2} : {α : Type u_1} →
+  {K : Type u_2} → [Field K] → (Finset α → K) → (Finset α → K) → Finset α → Prop :=
+fun {α} {K} [Field K] f g S => ∀ (t : Finset α), f t ≠ 0 ∨ g t ≠ 0 → ¬Disjoint t S
+def Pouzet.UniformBound : ℕ → ℕ → ℕ → Prop :=
+fun m n c =>
+  ∀ (α K : Type) [inst : DecidableEq α] [inst_1 : Field K] [CharZero K],
+    (∃ s, m + n ≤ s.card) →
+      ∀ (f g : Finset α → K),
+        Pouzet.Pure m f → Pouzet.Pure n g → f ≠ 0 → g ≠ 0 → Pouzet.ZeroProd f g → ∃ S, S.card ≤ c ∧ Pouzet.Covers f g S
+def Pouzet.tauNat : ℕ → ℕ → ℕ :=
+fun m n => Nat.find ⋯
+def Pouzet.SA.packingFactor : ℕ → ℕ :=
+fun x => Nat.brecOn x Pouzet.SA.packingFactor._f
+def Pouzet.SA.jointFactor : ℕ → ℕ :=
+fun x => Nat.brecOn x Pouzet.SA.jointFactor._f
+def Pouzet.SA.pow.{u_1, u_2} : {α : Type u_1} →
+  {K : Type u_2} → [DecidableEq α] → [Field K] → (Finset α → K) → ℕ → Finset α → K :=
+fun {α} {K} [DecidableEq α] [Field K] f x => Nat.brecOn (motive := fun x => Finset α → K) x (Pouzet.SA.pow._f f)
+def Pouzet.QuadBound : ℕ → ℕ → Prop :=
+fun r c =>
+  ∀ (α K : Type) [inst : DecidableEq α] [inst_1 : Field K] [CharZero K] (q : Finset α → K),
+    Pouzet.Pure 2 q → Pouzet.SA.pow q (r + 1) = 0 → ∃ S, S.card ≤ c ∧ Pouzet.Covers q q S
+def Pouzet.Scale.blocks.{u_2} : {K : Type u_2} → [Field K] → K → (r : ℕ) → Finset (Fin r × Fin 5) → K :=
+fun {K} [Field K] ω r => Pouzet.Scale.subst ω (Pouzet.Scale.ones r)
+Pouzet.leastNat (m n : ℕ) : IsLeast {c | Pouzet.UniformBound m n c} (Pouzet.tauNat m n)
+Pouzet.tauSymm (m n : ℕ) : Pouzet.tauNat m n = Pouzet.tauNat n m
+Pouzet.atLeastTwice (m n : ℕ) (hm : 0 < m) : 2 * n ≤ Pouzet.tauNat m n
+Pouzet.linearOrder (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
+  (m + 1) * (n + 1) - 2 ≤ Pouzet.tauNat m n ∧ Pouzet.tauNat m n ≤ Pouzet.SA.jointFactor m * n
+Pouzet.linearTheta (m : ℕ) (hm : 0 < m) : (fun n => ↑(Pouzet.tauNat m n)) =Θ[Filter.atTop] fun n => ↑n
+Pouzet.degreeOne (n : ℕ) (hn : 0 < n) : Pouzet.tauNat 1 n = 2 * n
+Pouzet.linearQuadratic (n : ℕ) : Pouzet.tauNat 2 n ≤ 6 * n + 1
+Pouzet.factors :
+  Pouzet.SA.jointFactor 1 = 2 ∧
+    Pouzet.SA.jointFactor 2 = 14 ∧ Pouzet.SA.jointFactor 3 = 74 ∧ Pouzet.SA.jointFactor 4 = 402
+Pouzet.pouzetLower (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
+  ∃ f g,
+    Pouzet.Pure m f ∧
+      Pouzet.Pure n g ∧
+        f ≠ 0 ∧
+          g ≠ 0 ∧
+            Pouzet.ZeroProd f g ∧
+              ∀ (S : Finset (Fin m × Fin n × Bool)), Pouzet.Covers f g S → (m + 1) * (n + 1) - 2 ≤ S.card
+Pouzet.Lower.attain {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
+  ∃ s, Pouzet.Covers Pouzet.Lower.f Pouzet.Lower.g s ∧ s.card = (m + 1) * (n + 1) - 2
+Pouzet.SA.link_mul.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] (Y J : Finset α)
+  (f g : Finset α → K) (hj : J ⊆ Y) :
+  Pouzet.SA.clip Y (Pouzet.SA.deriv J (Pouzet.SA.mul f g)) =
+    ∑ I ∈ J.powerset,
+      Pouzet.SA.mul (Pouzet.SA.clip Y (Pouzet.SA.deriv I f)) (Pouzet.SA.clip Y (Pouzet.SA.deriv (J \ I) g))
+Pouzet.SA.annihilator_at.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] {n : ℕ} (f g : Finset α → K)
+  (hg : Pouzet.Pure n g) (Y : Finset α) (hy : g Y ≠ 0) (hz : Pouzet.ZeroProd f g) :
+  Pouzet.SA.pow (Pouzet.SA.clip Y f) (n + 1) = 0
+Pouzet.SA.link_pow.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] (Y J : Finset α)
+  (f : Finset α → K) (r : ℕ) (hJ : J.Nonempty) (hj : J ⊆ Y)
+  (h : ∀ (I : Finset α), I.Nonempty → I ⊂ J → Pouzet.SA.clip Y (Pouzet.SA.deriv I f) = 0) :
+  Pouzet.SA.clip Y (Pouzet.SA.deriv J (Pouzet.SA.pow f (r + 1))) = fun s =>
+    ↑(r + 1) * Pouzet.SA.mul (Pouzet.SA.clip Y (Pouzet.SA.deriv J f)) (Pouzet.SA.pow (Pouzet.SA.clip Y f) r) s
+Pouzet.generic_combination.{u_1, u_2, u_3} {ι : Type u_1} {β : Type u_2} {K : Type u_3} [Field K] [Infinite K]
+  (I : Finset ι) (X : Finset β) (f : ι → β → K) (hit : ∀ x ∈ X, ∃ i ∈ I, f i x ≠ 0) :
+  ∃ c, ∀ x ∈ X, ∑ i ∈ I, c i * f i x ≠ 0
+Pouzet.SA.combineLinks.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {K : Type u_3} [DecidableEq α] [Field K]
+  [CharZero K] {d r : ℕ} (h : Finset α → K) (hp : Pouzet.Pure (d + 1) h) (hz : Pouzet.SA.pow h (r + 1) = 0)
+  (T : Finset α) (s : Finset β) (x : β → α) (R : β → Finset α) (hx : ∀ i ∈ s, x i ∈ T) (hr : ∀ i ∈ s, Disjoint (R i) T)
+  (hne : ∀ i ∈ s, h (insert (x i) (R i)) ≠ 0) :
+  ∃ L, Pouzet.Pure d L ∧ Pouzet.ZeroProd L (Pouzet.SA.pow (Pouzet.SA.clip T h) r) ∧ ∀ i ∈ s, L (R i) ≠ 0
+Pouzet.SA.packing.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {K : Type u_3} [DecidableEq α] [Field K] [CharZero K]
+  (d n : ℕ) (f g : Finset α → K) (hf : Pouzet.Pure d f) (hg : Pouzet.Pure n g) (fnz : f ≠ 0) (gnz : g ≠ 0)
+  (hz : Pouzet.ZeroProd f g) (s : Finset β) (E : β → Finset α) (hs : ∀ i ∈ s, f (E i) ≠ 0)
+  (dis : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (E i) (E j)) : s.card ≤ Pouzet.SA.packingFactor d * n
+Pouzet.SA.coverFromMatching.{u_1, u_3} {α : Type u_1} {K : Type u_3} [DecidableEq α] [Field K] {d b : ℕ}
+  (f : Finset α → K) (hf : Pouzet.Pure (d + 1) f)
+  (h : ∀ (s : Finset (Finset α)), (∀ I ∈ s, f I ≠ 0) → (∀ I ∈ s, ∀ J ∈ s, I ≠ J → Disjoint I J) → s.card ≤ b) :
+  ∃ S, S.card ≤ (d + 1) * b ∧ ∀ (I : Finset α), f I ≠ 0 → ¬Disjoint I S
+Pouzet.SA.completionLink.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] {d n : ℕ}
+  (f g : Finset α → K) (hf : Pouzet.Pure d f) (hg : Pouzet.Pure n g) (hnf : f ≠ 0) (hz : Pouzet.ZeroProd f g)
+  (T : Finset α) (ht : Pouzet.SA.clip T f = 0) (hg0 : Pouzet.SA.clip T g ≠ 0) :
+  ∃ J,
+    J.Nonempty ∧
+      J ⊆ T ∧
+        0 < d - J.card ∧
+          d - J.card < d ∧
+            Pouzet.Pure (d - J.card) (Pouzet.SA.clip T (Pouzet.SA.deriv J f)) ∧
+              Pouzet.SA.clip T (Pouzet.SA.deriv J f) ≠ 0 ∧
+                Pouzet.ZeroProd (Pouzet.SA.clip T (Pouzet.SA.deriv J f)) (Pouzet.SA.clip T g)
+Pouzet.SA.completeCover.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] {m n b : ℕ}
+  (f g : Finset α → K) (hf : Pouzet.Pure (m + 1) f) (hg : Pouzet.Pure n g) (hnf : f ≠ 0) (hz : Pouzet.ZeroProd f g)
+  (T : Finset α) (ht : Pouzet.SA.clip T f = 0)
+  (prev :
+    ∀ {d : ℕ},
+      d ≤ m →
+        ∀ (F G : Finset α → K),
+          Pouzet.Pure d F →
+            Pouzet.Pure n G →
+              F ≠ 0 → G ≠ 0 → Pouzet.ZeroProd F G → ∃ Z, Z.card ≤ b ∧ Pouzet.SA.clip Z F = 0 ∧ Pouzet.SA.clip Z G = 0) :
+  ∃ S, S.card ≤ T.card + b ∧ Pouzet.SA.clip S f = 0 ∧ Pouzet.SA.clip S g = 0
+Pouzet.SA.linearNilMatching.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {K : Type u_3} [DecidableEq α] [Field K]
+  [CharZero K] {n : ℕ} (L : Finset α → K) (hp : Pouzet.Pure 1 L) (hz : Pouzet.SA.pow L (n + 1) = 0) (s : Finset β)
+  (R : β → Finset α) (hne : ∀ i ∈ s, L (R i) ≠ 0) (hd : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (R i) (R j)) : s.card ≤ n
+Pouzet.SA.fixedDegree.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] (m n : ℕ)
+  (f g : Finset α → K) (hf : Pouzet.Pure m f) (hg : Pouzet.Pure n g) (hnf : f ≠ 0) (hng : g ≠ 0)
+  (hz : Pouzet.ZeroProd f g) : ∃ S, S.card ≤ Pouzet.SA.jointFactor m * n ∧ Pouzet.Covers f g S
+Pouzet.SA.outsideCount.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {K : Type u_3} [DecidableEq α] [Field K]
+  [CharZero K] {r : ℕ} (h : Finset α → K) (hp : Pouzet.Pure 2 h) (hz : Pouzet.SA.pow h (r + 1) = 0) (X : Finset α)
+  (hX : Pouzet.SA.pow h r X ≠ 0) (T : Finset α) (hxt : Disjoint X T) (s : Finset β) (x : β → α) (R : β → Finset α)
+  (hx : ∀ i ∈ s, x i ∈ T) (hdR : ∀ i ∈ s, Disjoint (R i) T) (hRX : ∀ i ∈ s, Disjoint (R i) X)
+  (he : ∀ i ∈ s, h (insert (x i) (R i)) ≠ 0) (hR : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (R i) (R j)) : s.card ≤ 2 * r
+Pouzet.SA.quadOff.{u_1, u_3} {α : Type u_1} {K : Type u_3} [DecidableEq α] [Field K] [CharZero K] {r : ℕ}
+  (h : Finset α → K) (hp : Pouzet.Pure 2 h) (hz : Pouzet.SA.pow h (r + 1) = 0) (X : Finset α)
+  (hX : Pouzet.SA.pow h r X ≠ 0) (s : Finset (Finset α)) (hs : ∀ I ∈ s, Pouzet.SA.clip X h I ≠ 0)
+  (hd : ∀ I ∈ s, ∀ J ∈ s, I ≠ J → Disjoint I J) : s.card ≤ 2 * r
+Pouzet.SA.quadTopCover.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] {r : ℕ}
+  (h : Finset α → K) (hp : Pouzet.Pure 2 h) (hz : Pouzet.SA.pow h (r + 1) = 0) (X : Finset α)
+  (hX : Pouzet.SA.pow h r X ≠ 0) : ∃ U, U.card ≤ 4 * r ∧ Pouzet.SA.clip U h = 0
+Pouzet.SA.quadFirstFive.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] {n : ℕ}
+  (f g : Finset α → K) (hf : Pouzet.Pure 2 f) (hg : Pouzet.Pure n g) (gnz : g ≠ 0) (hz : Pouzet.ZeroProd f g) :
+  ∃ T, T.card ≤ 5 * n ∧ Pouzet.SA.clip T f = 0
+Pouzet.SA.linearTail.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] {d n : ℕ}
+  (hd : d ≤ 1) (L g : Finset α → K) (hl : Pouzet.Pure d L) (hg : Pouzet.Pure n g) (nl : L ≠ 0) (ng : g ≠ 0)
+  (hz : Pouzet.ZeroProd L g) : ∃ S, S.card ≤ n + 1 ∧ Pouzet.SA.clip S g = 0
+Pouzet.SA.sixBound.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] {n : ℕ}
+  (f g : Finset α → K) (hf : Pouzet.Pure 2 f) (hg : Pouzet.Pure n g) (hnf : f ≠ 0) (hng : g ≠ 0)
+  (hz : Pouzet.ZeroProd f g) : ∃ S, S.card ≤ 6 * n + 1 ∧ Pouzet.Covers f g S
+Pouzet.quadUpper.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] [CharZero K] {r : ℕ}
+  (q : Finset α → K) (hp : Pouzet.Pure 2 q) (hz : Pouzet.SA.pow q (r + 1) = 0) :
+  ∃ S, S.card ≤ 4 * r ∧ Pouzet.Covers q q S
+Pouzet.Scale.q_square_zero.{u_1} {K : Type u_1} [Field K] (ω : K) (hw : ω ^ 2 + ω + 1 = 0) :
+  Pouzet.ZeroProd (Pouzet.Scale.q ω) (Pouzet.Scale.q ω)
+Pouzet.SA.linearCoeff.{u_1, u_2} {α : Type u_1} {K : Type u_2} [DecidableEq α] [Field K] (L : Finset α → K)
+  (hp : Pouzet.Pure 1 L) (n : ℕ) (S : Finset α) (hc : S.card = n) : Pouzet.SA.pow L n S = ↑n.factorial * ∏ i ∈ S, L {i}
+Pouzet.Scale.subst_pow.{u_1, u_2} {α : Type u_1} {K : Type u_2} [Fintype α] [DecidableEq α] [Field K] (ω : K)
+  (hw : ω ^ 2 + ω + 1 = 0) (f : Finset α → K) (n : ℕ) :
+  Pouzet.SA.pow (Pouzet.Scale.subst ω f) n = Pouzet.Scale.subst ω (Pouzet.SA.pow f n)
+Pouzet.Scale.blocksTop.{u_2} {K : Type u_2} [Field K] (ω : K) (hw : ω ^ 2 + ω + 1 = 0) (r : ℕ)
+  (s : Finset (Fin r × Fin 5)) :
+  Pouzet.SA.pow (Pouzet.Scale.blocks ω r) r s = ↑r.factorial * ∏ i, Pouzet.Scale.q ω (Pouzet.Scale.fiber s i)
+Pouzet.Scale.blocksSupport.{u_2} {K : Type u_2} [Field K] (ω : K) (hw : ω ^ 2 + ω + 1 = 0) (r : ℕ)
+  (s : Finset (Fin r × Fin 5)) : Pouzet.Scale.blocks ω r s ≠ 0 ↔ ∃ i, Pouzet.Scale.Pattern {i} s
+Pouzet.Scale.blocksEdge.{u_2} {K : Type u_2} [Field K] (ω : K) (hw : ω ^ 2 + ω + 1 = 0) {r : ℕ}
+  {s : Finset (Fin r × Fin 5)} {i : Fin r} (hp : Pouzet.Scale.Pattern {i} s) :
+  Pouzet.Scale.blocks ω r s = Pouzet.Scale.q ω (Pouzet.Scale.fiber s i)
+Pouzet.Scale.blocksSharp.{u_2} {K : Type u_2} [Field K] (ω : K) [CharZero K] (hw : ω ^ 2 + ω + 1 = 0) (r : ℕ) :
+  Pouzet.Pure 2 (Pouzet.Scale.blocks ω r) ∧
+    Pouzet.SA.pow (Pouzet.Scale.blocks ω r) r ≠ 0 ∧
+      Pouzet.SA.pow (Pouzet.Scale.blocks ω r) (r + 1) = 0 ∧
+        (∀ (S : Finset (Fin r × Fin 5)),
+            Pouzet.Covers (Pouzet.Scale.blocks ω r) (Pouzet.Scale.blocks ω r) S → 4 * r ≤ S.card) ∧
+          ∃ S, Pouzet.Covers (Pouzet.Scale.blocks ω r) (Pouzet.Scale.blocks ω r) S ∧ S.card = 4 * r
+Pouzet.quadSharp (r : ℕ) :
+  ∃ q,
+    Pouzet.Pure 2 q ∧
+      Pouzet.SA.pow q r ≠ 0 ∧
+        Pouzet.SA.pow q (r + 1) = 0 ∧
+          (∀ (S : Finset (Fin r × Fin 5)), Pouzet.Covers q q S → 4 * r ≤ S.card) ∧
+            ∃ S, Pouzet.Covers q q S ∧ S.card = 4 * r
+Pouzet.exactQuadratic (r : ℕ) : IsLeast {c | Pouzet.QuadBound r c} (4 * r)
+replaying Transversal.FixedDegree
+replaying Transversal.QuadCover
+replaying Transversal.TopPower
+replaying Transversal.Numerical
+replaying Transversal.LinkMatching
+replaying Transversal.LinearTail
+replaying Transversal.Sharp
+replaying Transversal.QuadPair
+replaying Transversal.Outside
+replaying Transversal.MatchUtil
+replaying Transversal.Generic
+replaying Transversal.Optimal
+replaying Transversal.Combine
+replaying Transversal
+replaying Pouzet
+replaying Pouzet.SAdefs
+replaying Pouzet.ScaleKernel
+replaying Pouzet.ScaleSupport
+replaying Pouzet.ScaleFiber
+replaying Pouzet.SetAlg
+replaying Pouzet.Link
+replaying Pouzet.LinkProd
+replaying Pouzet.Lower
+replaying Pouzet.Basic
+replaying Pouzet.Peel
+replaying Pouzet.Annihilator
+replaying Pouzet.ScaleFive
+replaying Pouzet.ScaleClosure
+Project kernel replay passed for all 28 modules.
