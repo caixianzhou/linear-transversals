@@ -1,0 +1,308 @@
+% Standalone article. Run XeLaTeX twice or use Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=151mm,textheight=234mm,centering,headheight=15pt,headsep=14pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\renewcommand{\baselinestretch}{1.085}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{163544}
+\definecolor{accent}{HTML}{006059}
+\definecolor{muted}{HTML}{415D6D}
+\def\papername{Linear transversal bounds for zero products in the set algebra}
+\hypersetup{pdftitle={\papername},pdfauthor={Enzhe Cai},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}E. Cai}
+\fancyhead[R]{\small\color{muted}Linear transversal bounds in the set algebra}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern.1em #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Linear transversal bounds for zero products\\[3pt] in the set algebra\par}
+\vspace{4mm}
+{\large Enzhe Cai\par}
+\smallskip
+{\small Independent Researcher\par}
+{\small\href{mailto:caixianzhou@gmail.com}{\texttt{caixianzhou@gmail.com}}\par}
+\end{center}
+
+\begin{abstract}
+Pouzet proved that two nonzero homogeneous elements of the set algebra with zero product admit a common transversal of bounded size. We show that the least uniform bound $\tau(m,n)$ grows linearly in $n$ for each fixed $m\ge1$ over fields of characteristic zero. We bound the size of a matching by combining links that annihilate the same nonzero power and applying induction on the first degree. For a quadratic $q$ with $q^{r+1}=0$, we prove that its support has a transversal of size at most $4r$. This bound is attained for every $r$ over $\overline{\mathbb Q}$. We also obtain $\tau(2,n)\le6n+1$. The proofs allow infinite ground sets and are formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textbf{2020 Mathematics Subject Classification.} 05C65, 05C69, 13F55.\\
+\textbf{Keywords.} Set algebra, transversal, matching, zero divisor, nilpotence.}
+
+\section{Introduction}
+Let $E$ be a possibly infinite set and let $\kk$ be a field of characteristic zero. A form of degree $d$ is a function on the $d$-element subsets of $E$ with values in $\kk$, extended by zero to all other finite subsets. Its support $\supp f$ consists of the sets on which it is nonzero. Multiplication is disjoint convolution
+\begin{equation}\label{conv}
+ (fg)(S)=\sum_{I\subseteq S} f(I)g(S\setminus I).
+\end{equation}
+A transversal of a family of sets meets every member. Write $\tr(f)$ and $\tr(f,g)$ for the minimum sizes of transversals of $\supp f$ and $\supp f\cup\supp g$, respectively, with value $\infty$ if no finite transversal exists.
+
+For positive $m,n$, let $\tau(m,n)$ be the least uniform bound on $\tr(f,g)$ for
+\[
+ |E|\ge m+n,\qquad \deg f=m,\quad \deg g=n,\qquad f,g\ne0,\quad fg=0.
+\]
+We take the bound over all such $E$ and $\kk$. Commutativity gives $\tau(m,n)=\tau(n,m)$. In proving Cameron's conjecture on orbit algebras, Pouzet established finiteness by a Ramsey argument \cite[Theorem~1.3]{Pouzet}. He also proved $\tau(1,n)=2n$ and a general lower bound. We determine the growth order when either degree is fixed.
+
+\newpage
+\subsection*{Main results}
+Define two sequences of integers by
+\begin{equation}\label{rec}
+ M_0=A_0=0,\qquad M_d=2+dM_{d-1},\qquad A_d=dM_d+A_{d-1}\quad(d\ge1).
+\end{equation}
+\begin{theorem}\label{main}
+For all positive $m,n$,
+\[
+ (m+1)(n+1)-2\ \le\ \tau(m,n)\ \le\ A_m n .
+\]
+Consequently $\tau(m,n)=\Theta_m(n)$ as $n\to\infty$ for each fixed $m\ge1$.
+\end{theorem}
+The lower bound is Pouzet's \cite[Lemma~4.1]{Pouzet}. The first values of $A_d$ are $2,14,74,402$ for $d=1,2,3,4$. At $d=1$ the bounds agree, recovering \cite[Theorem~3.4]{Pouzet}. The constants grow rapidly. The possibility of a uniform quadratic bound in $m+n$, raised in \cite[\S1.3.1]{Pouzet}, remains open here.
+
+\begin{theorem}\label{quad}
+Let $r\ge0$ be an integer. If a quadratic form $q$ satisfies $q^{r+1}=0$, then $\tr(q)\le4r$. For every $r$, over any field of characteristic zero containing a primitive cube root of unity, there exists such a form on $5r$ vertices with $q^r\ne0$ and $\tr(q)=4r$. Thus $4r$ is the least uniform bound.
+\end{theorem}
+\begin{cor}\label{pair}
+For every positive integer $n$, we have $\tau(2,n)\le6n+1$.
+\end{cor}
+Theorem~\ref{quad} concerns one support. The corollary concerns two possibly different supports, and we make no claim of sharpness for its constant. All pointwise upper bounds hold without a size restriction on $E$.
+
+\subsection*{Background and strategy}
+Pouzet already used matchings to obtain transversals and a reduction to smaller degree to cover the second support \cite[Lemmas~2.16 and~2.19]{Pouzet}. Our main estimate bounds a matching in the first support directly. A coefficient test of Khrulev \cite[Ch.~04, Lemma~2.1]{Khrulev} first yields nilpotence after deleting a single member of the second support. Khrulev discusses the distinction between qualitative finiteness and a uniform transversal bound on p.~49.
+
+For unit edge weights, powers in the algebra with square-zero variables count matchings up to a factorial \cite[Proposition~3.16]{ES}. With general weights the contributions can cancel. We use the vanishing of a power to produce a common annihilator for many links at once. Combining these links preserves a prescribed finite list of coefficients. After discarding at most $2n$ edges, we reduce the size of each remaining edge by one in a single application of this argument. For a quadratic, the same operation applied to private edges of a minimal cover gives the exact bound.
+
+A companion manuscript \cite{Cai} treats two quadratics and degree doubling. It contains the five-point example, the case $r=1$ and a weaker polynomial estimate. The proofs below are independent of its results.
+
+\newpage
+\section{Deletion and simultaneous links}\label{sec:links}
+Formula~\eqref{conv} is commutative and associative. In a triple product both orders sum over the ordered decompositions of $S$ into three disjoint parts. The unit is supported at $\varnothing$ with value one. We set $f^0=1$. Products of forms of degrees $a,b$ are supported on sets of size $a+b$, including when the product vanishes.
+
+Fix a finite $T\subseteq E$. For $I\subseteq T$ the \emph{link} $f_I$ relative to $T$ is the function on finite subsets of $E\setminus T$ given by $f_I(U)=f(I\cup U)$. In particular $f_\varnothing$ is deletion of $T$. A nonzero link of a $d$-form has degree $d-|I|$. Sorting the terms of \eqref{conv} by their intersection with $T$ gives
+\begin{equation}\label{link}
+ (fg)_J=\sum_{I\subseteq J} f_I g_{J\setminus I}\qquad(J\subseteq T).
+\end{equation}
+Deletion therefore commutes with products and powers. It kills $f$ precisely when $T$ is a transversal of $\supp f$.
+
+\begin{lemma}[Coefficient test {\cite[Ch.~04, Lemma~2.1]{Khrulev}}]\label{delete}
+Let $fg=0$ with $g$ of degree $n$ and $g(Y)\ne0$. The restriction $h$ of $f$ to $E\setminus Y$ satisfies $h^{n+1}=0$. This holds over any field.
+\end{lemma}
+\begin{proof}
+Take $T=Y$, so $h=f_\varnothing$. We show $h^{|J|+1}g_J=0$ by induction on $|J|$ for $J\subseteq Y$. For $J=\varnothing$ this is deletion of $Y$ in $fg=0$. Otherwise multiply \eqref{link} by $h^{|J|}$. When $I\ne\varnothing$, the induction hypothesis applies because $|J\setminus I|+1\le |J|$. Hence only the term with $I=\varnothing$ remains. Finally $|Y|=n$ and $g_Y$ is the nonzero scalar $g(Y)$ by homogeneity, so we may cancel it.
+\end{proof}
+
+\begin{lemma}[Simultaneous links]\label{combine}
+Suppose $h$ has degree $d\ge1$ and $h^{r+1}=0$. Fix a finite $T$ and put $W=(h_\varnothing)^r$. Let $(R_j)$ be a finite list of finite subsets of $E\setminus T$, each with some $x_j\in T$ such that $h(R_j\cup\{x_j\})\ne0$. There is a form $L$ of degree $d-1$ with $LW=0$ and $L(R_j)\ne0$ for every $j$.
+\end{lemma}
+\begin{proof}
+Exactly one of the $r+1$ factors supplies the marked point $i$ in the singleton link. Hence for every $i\in T$,
+\begin{equation}\label{power}
+ 0=(h^{r+1})_{\{i\}}=(r+1)h_{\{i\}}W .
+\end{equation}
+Characteristic zero gives $h_{\{i\}}W=0$. Set $L=\sum_{i\in T}a_i h_{\{i\}}$. In $L(R_j)$ the coefficient of $a_{x_j}$ is nonzero. Satisfy the conditions successively, starting with all $a_i=0$. To satisfy the next one, vary $a_{x_j}$. Each earlier condition excludes at most one value, as does the new one. The field is infinite. This finite avoidance argument also appears in \cite[Claim~4.3]{Pouzet}. The marks $x_j$ may repeat.
+\end{proof}
+
+The use of a single $T$ is essential to this argument. Deleting a different singleton for each link would give a different restricted power for each of the resulting equations. With the common deletion, all linear combinations of the links still annihilate $W$. We will choose $T$ to keep one specified coefficient of $W$ nonzero.
+
+\newpage
+\section{A linear bound for a matching}
+A matching is a collection of pairwise disjoint support members, called edges. We count finite matchings only. If their sizes are bounded, a maximum finite matching exists even for infinite $E$, since the set of attainable sizes is a nonempty bounded set of nonnegative integers. Its union meets every edge of positive size.
+
+\begin{prop}\label{pack}
+Let $f,g$ be nonzero forms of degrees $d,n$ with $fg=0$. Every finite matching $\M$ in $\supp f$ satisfies $|\M|\le M_d n$.
+\end{prop}
+\begin{proof}
+We induct on $d$, allowing every $n$ in the induction hypothesis. When either degree is zero there is no such pair, since a nonzero scalar cannot annihilate a nonzero form. Let $d\ge1$, choose $g(Y)\ne0$ and delete $Y$. At most $n$ edges of $\M$ meet $Y$, since they are disjoint. The remaining edges belong to the support of the restriction $h$ of $f$.
+
+By Lemma~\ref{delete}, $h^{n+1}=0$. Choose the largest $r\le n$ for which $h^r\ne0$, and take $X$ with $h^r(X)\ne0$. Then
+\[
+ h^{r+1}=0,\qquad |X|=dr.
+\]
+If $h=0$ then $r=0$ and no edges remain. Otherwise, at most $r$ remaining edges are contained in $X$. Every other remaining edge $D_j$ admits a choice
+\[
+ x_j\in D_j\setminus X,\qquad R_j=D_j\setminus\{x_j\}.
+\]
+Let $T$ be the set of the chosen $x_j$. Disjointness of the $D_j$ ensures that each $R_j$ avoids \emph{all} of $T$, and that the $R_j$ are pairwise disjoint. They may meet $X$.
+
+If any edges were marked, apply Lemma~\ref{combine} to $h$ on $E\setminus Y$, separating this single set $T$. Since $T\cap X=\varnothing$, the common annihilator satisfies
+\[
+ W(X)=((h_\varnothing)^r)(X)=h^r(X)\ne0.
+\]
+The lemma gives $L$ with $LW=0$ and $L(R_j)\ne0$ for all $j$. For $d=1$ this would make $L$ a nonzero scalar, an impossibility. For $d\ge2$ the sets $R_j$ are nonempty and distinct. They form a matching for $L$. The degrees of $L,W$ are $d-1,dr$, so the induction hypothesis bounds their number by $M_{d-1}dr$. This estimate also holds if no edges were marked.
+
+Adding the counts for the edges meeting $Y$, those contained in $X$ after deletion, and those marked gives
+\[
+ |\M|\le n+r+M_{d-1}dr\le (2+dM_{d-1})n=M_dn .\qedhere
+\]
+\end{proof}
+
+The distinction between containment in $X$ and intersection with $X$ is useful here. An edge crossing the boundary of $X$ still has a point that can be marked. Its other points, including those in $X$, remain available in the smaller matching. This is why the exceptional edges inside $X$ cost only $r$.
+
+\newpage
+\section{Common transversals and the lower bound}
+\begin{lemma}[Completion]\label{complete}
+Let $f,g$ be as in Proposition~\ref{pack} and let $T$ be a finite transversal of $\supp f$. If the restriction $g_\varnothing$ to $E\setminus T$ is nonzero, it has a nonzero annihilator $f_J$ of degree strictly less than $d$, for some nonempty $J\subseteq T$.
+\end{lemma}
+\begin{proof}
+Use the links of the original pair relative to $T$. Since $f\ne0$, a support member intersected with $T$ gives a set indexing a nonzero link. Choose an inclusion-minimal such $J$. Now $f_\varnothing=0$, so $J\ne\varnothing$. We have $f_I=0$ for every $I\subsetneq J$. Equation~\eqref{link} gives $f_Jg_\varnothing=0$. The degree is $d-|J|$, which cannot be zero in this case. This is the reduction underlying \cite[Lemma~2.16]{Pouzet}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+We prove by induction on $m$ the bound $A_m n$ for all first degrees $d\le m$ and all ground sets. The case $m=0$ is vacuous. For $d<m$ use the induction hypothesis and $A_{m-1}\le A_m$. When $d=m$, the union $T$ of a maximum matching in $\supp f$ is a transversal of size at most $mM_m n$ by Proposition~\ref{pack}. If $g_\varnothing$ vanishes we are done. Otherwise Lemma~\ref{complete} and the induction hypothesis give at most $A_{m-1}n$ additional points meeting every member of $\supp g$ disjoint from $T$. Together these use at most $(mM_m+A_{m-1})n=A_m n$ points.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound and growth assertion in Theorem~\ref{main}]
+We give explicit rational coefficients for Pouzet's construction \cite[Lemma~4.1]{Pouzet}. Take $m$ disjoint blocks $B_i$ of $2n$ points, each divided into $n$ red and $n$ blue points. The ground set has $2mn\ge m+n$ points. Write $x_v$ for the indicator of $\{v\}$ in degree one. Put $F_i=\sum_{v\in B_i}x_v$. Define $G_i$ on the $n$-sets in $B_i$ by assigning weight $(-1)^a a!b!$ to a set with $a$ red and $b$ blue points, and set $G_i$ to zero elsewhere.
+
+An $(n+1)$-set in $B_i$ has $a+1$ red and $b+1$ blue points for some $a,b\ge0$. Its coefficient in $F_iG_i$ is
+\[
+ (a+1)(-1)^a a!(b+1)!+(b+1)(-1)^{a+1}(a+1)!b!=0 .
+\]
+Thus $f=\prod_i F_i$ and $g=\sum_i G_i$ have zero product. The first support consists of all choices of one point from each block. The second consists of all $n$-sets lying in a single block. Both are nonempty. A common transversal must contain a whole block, and at least $n+1$ points of each other block. These choices suffice, giving
+\[
+ \tr(f,g)=2n+(m-1)(n+1)=(m+1)(n+1)-2 .
+\]
+This is at least $2n$. Together with the upper bound it gives the stated order.
+\end{proof}
+
+\newpage
+\section{The support of a nilpotent quadratic}\label{sec:graph}
+For a quadratic $q$, its support is the edge set of a simple graph on $E$. A transversal is a vertex cover. We first control the part of the graph outside a single set $X$ witnessing the last nonzero power.
+
+\begin{lemma}\label{linear}
+If $L$ is linear and $L^{k+1}=0$, at most $k$ points $v$ have $L(\{v\})\ne0$.
+\end{lemma}
+\begin{proof}
+For $|S|=j$ the convolution gives $L^j(S)=j!\prod_{v\in S}L(\{v\})$, since each ordering of the points contributes the same term. With $j=k+1$ the factorial is nonzero. Equivalently, take the largest $s\le k$ with $L^s(Z)\ne0$ for some $Z$. Applying \eqref{power} with $T=\{v\}$ for $v\notin Z$ gives $(s+1)L(\{v\})L^s(Z)=0$, so the support lies on the $s$ points of $Z$.
+\end{proof}
+
+\begin{lemma}\label{outside}
+Suppose $q^{s+1}=0$ and $q^s(X)\ne0$. Let $T$ and $V$ be disjoint finite subsets of $E\setminus X$. If every $v\in V$ has a neighbor in $T$, then $|V|\le2s$.
+\end{lemma}
+\begin{proof}
+For each $v\in V$ choose a neighbor $x_v\in T$. Apply Lemma~\ref{combine} with $R_v=\{v\}$. We get a linear form $L$ with $L(\{v\})\ne0$ for all $v\in V$ and
+\[
+ LW=0,\qquad W=(q_\varnothing)^s,\qquad W(X)=q^s(X)\ne0 .
+\]
+The degree of $W$ is $2s$. By Lemma~\ref{delete}, deleting $X$ makes the $(2s+1)$st power of $L$ zero. All designated coordinates still survive, so Lemma~\ref{linear} bounds their number by $2s$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{quad}]
+Choose the largest $s\le r$ with $q^s\ne0$ and take $q^s(X)\ne0$, so $|X|=2s$. The case $s=0$ means $q=0$. Let $G$ be the support graph induced on $E\setminus X$.
+
+In any finite matching of $G$ put one endpoint of each edge in $T$ and the other in $V$. Lemma~\ref{outside} bounds the matching size by $2s$. Thus $G$ has a finite vertex cover, obtained from the endpoints of a maximum finite matching.
+
+Delete redundant vertices to get an inclusion-minimal cover $C$ of $G$. For each $v\in C$ some edge $\{v,w_v\}$ of $G$ has $w_v\notin C$, since otherwise $C\setminus\{v\}$ would cover $G$. Apply Lemma~\ref{outside} again, now to
+\[
+ V=C,\qquad T=\{w_v:v\in C\}.
+\]
+The vertices $w_v$ need not be distinct. The second application counts the covered endpoints, one per member of $C$, even if many of the private edges have a common neighbor. We obtain $|C|\le2s$. The set $X\cup C$ covers $\supp q$ and has size at most $2s+2s\le4r$.
+\end{proof}
+
+\newpage
+\subsection*{Equality for every exponent}
+\begin{proof}[Proof of sharpness in Theorem~\ref{quad}]
+Let $\omega^2+\omega+1=0$ in $\kk$. On the five vertices $0,1,2,3,4$ let $p$ have edge weights given by the off-diagonal entries of
+\begin{equation}\label{array}
+ \begin{pmatrix}
+ 0&1&1&1&1\\
+ 1&0&1&\omega&\omega^2\\
+ 1&1&0&\omega^2&\omega\\
+ 1&\omega&\omega^2&0&1\\
+ 1&\omega^2&\omega&1&0
+ \end{pmatrix}.
+\end{equation}
+This array occurs over $\mathbb C$ in Di\c{t}\u{a} \cite[Eq.~(18), $b=1$]{Dita}. See also the cyclic array in \cite[p.~227]{JK} and the use of this block in \cite{Cai}.
+
+On any four vertices, the coefficient of $p^2$ is twice the sum of the three edge-weight products on perfect matchings. For four vertices including $0$, the products are $1,\omega,\omega^2$ in some order. On $\{1,2,3,4\}$ they are $1,\omega^2,\omega^4$. Since $\omega^3=1$, both sums vanish. Thus $p^2=0$ and all ten edges are present.
+
+Let $E$ be the disjoint union of $r$ five-point blocks $B_i$. Take a copy $p_i$ on each block and put $q=\sum_i p_i$. Any repeated block in the expansion of a power contributes zero. Consequently
+\[
+ q^{r+1}=0,\qquad q^r(S)=r!\prod_{i=1}^r p_i(S\cap B_i).
+\]
+The latter coefficient is nonzero when $S$ contains exactly two points per block. A cover needs four points in each complete graph, and four suffice. This proves $\tr(q)=4r$. For $r=0$ the empty sum is zero and its zeroth power is the unit. We may take $\kk=\overline{\mathbb Q}$ throughout.
+\end{proof}
+
+\subsection*{Comparison with permanent rank}
+For finite bipartite supports a related question is expressed in terms of the coefficient matrix $(a_{ij})$ of $\sum a_{ij}x_i y_j$. The term rank of a matrix is the size of a largest matching of nonzero entries. The permanent rank is the largest order of a submatrix with nonzero permanent. This literature studies cancellation for bipartite supports by asking which square submatrices have a nonvanishing sum of weighted perfect matchings.
+
+Shader's inequality bounds term rank by twice permanent rank in characteristic zero. For its formulation see \cite[Conjecture~2.3.1]{HM} and \cite[L4.2]{Yu}. Davis \cite[Consequences]{Davis} deduces this inequality from the weighted permanent theorem. See also Wu and Yang \cite[Theorems~1.2--1.3]{WY}. Our proof uses no permanent estimate. It works directly with vertex covers of arbitrary support graphs, and the extremal blocks in \eqref{array} contain triangles.
+
+\newpage
+\section{Two factors with one quadratic}
+Once the first support has been covered, we need to hit only the remaining members of the second. For the resulting linear factor, we can select at most $n+1$ points even when its own support has size $2n$.
+
+\begin{lemma}\label{tail}
+Let $L$ be a nonzero linear form and $G$ a nonzero form of degree $n$ with $LG=0$. Then $\tr(G)\le n+1$.
+\end{lemma}
+\begin{proof}
+Write $U=\{v:L(\{v\})\ne0\}$. The degree-one case of the pointwise bound in Theorem~\ref{main} ensures that $U$ is finite, since every common transversal must contain it. If $|U|\le n+1$, take all of $U$. A support member $Y$ of $G$ avoiding $U$ would give, for any $v\in U$, the nonzero coefficient
+\[
+ (LG)(Y\cup\{v\})=L(\{v\})G(Y).
+\]
+If $|U|>n+1$, choose any $n+1$ points of $U$. If $G(Y)\ne0$ and $Y$ avoids them, Lemma~\ref{delete} makes the $(n+1)$st power of the restriction of $L$ outside $Y$ vanish. The chosen points survive, contradicting Lemma~\ref{linear}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{pair}]
+Let $fg=0$ with nonzero factors of degrees $2,n$. Choose $Y$ with $g(Y)\ne0$. By Lemma~\ref{delete}, the restriction of $f$ outside $Y$ has zero $(n+1)$st power. Theorem~\ref{quad} covers it by at most $4n$ points. Together with $Y$ these give a transversal $T$ of $\supp f$ of size at most $5n$.
+
+If the restriction $G$ of $g$ outside $T$ is nonzero, Lemma~\ref{complete} supplies a nonzero link of the original $f$ annihilating $G$. Its degree is less than two and cannot be zero, so it is linear. By Lemma~\ref{tail} at most $n+1$ further points suffice. In either case $\tr(f,g)\le5n+(n+1)$.
+\end{proof}
+
+\section*{Formal verification}
+The supplement contains the Lean~4 proofs and a reproducible verification script. The parameter is defined by the least natural number satisfying the covering property, with existence supplied by the linear bound itself. The proof of the lower bound uses rational coefficients. For sharpness the code substitutes the five-point quadratic for each variable in the all-ones linear form on $r$ points. This implements the disjoint-block sum above and preserves convolution powers.
+
+The project uses Lean~4.35.0 and a pinned mathlib revision. A clean build treated warnings as errors. Kernel replay covered all 28 project modules. The 110 public theorem dependency reports use only the standard foundations \id{propext}, \id{Classical.choice} and \id{Quot.sound}, or no axioms. The historical comparisons are outside the formal statements.
+
+\newpage
+\section*{Guide to the supplementary files}
+The following declarations are in the namespace \id{Pouzet}. The file \id{verification/Audit.lean} prints selected definitions and theorem signatures.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Lemmas \ref{delete} and \ref{combine} & \id{SA.annihilator\_at}, \id{SA.combineLinks}\\
+Proposition \ref{pack} and Lemma \ref{complete} & \id{SA.packing}, \id{SA.completionLink}\\
+Theorem \ref{main} & \id{linearOrder}, \id{linearTheta}\\
+Lemmas \ref{linear} and \ref{outside} & \id{SA.linearNilMatching}, \id{SA.outsideCount}\\
+Theorem \ref{quad}, upper bound and example & \id{quadUpper}, \id{Scale.blocksSharp}\\
+Theorem \ref{quad}, least uniform bound & \id{exactQuadratic}\\
+Lemma \ref{tail} and Corollary \ref{pair} & \id{SA.linearTail}, \id{linearQuadratic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Declaration of AI use}
+OpenAI's ChatGPT and Codex agents contributed substantially to the mathematical development, including the simultaneous-link argument and the proof of the quadratic bound. They also assisted with literature searches, critical review, drafting, translation, writing and debugging the Lean proofs, and running the checks. Kernel verification concerns the formal statements. It does not establish priority or constitute independent human peer review.
+
+\begingroup
+\renewcommand{\baselinestretch}{1.01}\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{Cai} E. Cai, \emph{Transversals of zero products in the set algebra}, unpublished companion manuscript, 2026.
+\bibitem{Davis} C. Davis, \href{https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/}{A logarithmic period for the Saxton--Yu permanent conjecture}, online proof, 14 December 2026. Written argument credited to OpenAI Codex.
+\bibitem{Dita} P. Di\c{t}\u{a}, Complex Hadamard matrices from Sylvester inverse orthogonal matrices, \emph{Open Syst. Inf. Dyn.} \textbf{16} (2009), 387--405. \href{https://arxiv.org/abs/0901.0982v3}{arXiv:0901.0982v3}.
+\bibitem{ES} S. Ewing and G. S. Staples, Zeon and idem-Clifford formulations of hypergraph problems, \emph{Adv. Appl. Clifford Algebras} \textbf{32} (2022), Art.~61. \doi{10.1007/s00006-022-01242-y}.
+\bibitem{HM} K. Hassani Monfared, \href{https://www.researchgate.net/publication/263083776_On_the_Permanent_Rank_of_Matrices}{\emph{On the Permanent Rank of Matrices}}, M.S. thesis, University of Wyoming, 2011.
+\bibitem{JK} D. Jungnickel and H. Kharaghani, \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/170}{Balanced generalized weighing matrices and their applications}, \emph{Le Matematiche} \textbf{59} (2004), 225--261.
+\bibitem{Khrulev} O. Khrulev, Fourteen problems of Cameron and collaborators, \href{https://aixiv.online/pdf/2612.08528}{aiXiv 2612.08528}, v6, 21 December 2026, Ch.~04, Strong integrality of orbit algebras, 43--51.
+\bibitem{Pouzet} M. Pouzet, When is the orbit algebra of a group an integral domain? Proof of a conjecture of P.~J. Cameron, \emph{RAIRO Theor. Inform. Appl.} \textbf{42} (2008), 83--103. \doi{10.1051/ita:2007054}.
+\bibitem{WY} H. Wu and N. Yang, Proof of the weighted permanent conjecture, \href{https://arxiv.org/abs/2612.29378v2}{arXiv:2612.29378v2}, 24 December 2026.
+\bibitem{Yu} Y. Yu, The permanent rank of a matrix (Part Two), preprint, 2 March 2026. \doi{10.20944/preprints202603.0035.v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

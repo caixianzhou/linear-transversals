@@ -1,0 +1,7 @@
+Declaration of AI use
+
+OpenAI's ChatGPT and Codex agents contributed substantially to the mathematical development, including the simultaneous-link argument and the proof of the quadratic bound. They also assisted with literature searches, critical review, drafting, translation, writing and debugging the Lean proofs, and running the checks. Kernel verification concerns the formal statements. It does not establish priority or constitute independent human peer review.
+
+人工智能使用声明
+
+OpenAI 的 ChatGPT 和 Codex 智能体实质参与了数学推导，包括同时选取链接的方法和二次式上界的证明。它们还协助检索文献、批判性审读、起草与翻译论文、编写和调试 Lean 证明以及执行验证。内核验证仅针对形式化命题，不能认定首创性，也不构成独立的人工同行评议。

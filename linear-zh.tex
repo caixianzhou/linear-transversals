@@ -1,0 +1,315 @@
+% Standalone article. Run XeLaTeX twice or use Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=151mm,textheight=234mm,centering,headheight=15pt,headsep=14pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolSong-Regular.otf}
+\renewcommand{\baselinestretch}{1.21}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘\quad 要}
+\renewcommand{\refname}{参考文献}
+\setlength{\parindent}{2em}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{163544}
+\definecolor{accent}{HTML}{006059}
+\definecolor{muted}{HTML}{415D6D}
+\def\papername{集合代数中零乘积的线性横截数上界}
+\hypersetup{pdftitle={\papername},pdfauthor={蔡恩哲 (Enzhe Cai)},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}蔡恩哲}
+\fancyhead[R]{\small\color{muted}\papername}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9500
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern.1em #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\papername\par}
+\vspace{4mm}
+{\large 蔡恩哲\quad Enzhe Cai\par}
+\smallskip
+{\small 独立研究者\par}
+{\small\href{mailto:caixianzhou@gmail.com}{\texttt{caixianzhou@gmail.com}}\par}
+\end{center}
+
+\begin{abstract}
+Pouzet 证明，集合代数中两个非零齐次式若乘积为零，则存在公共横截集，其大小仅由两者的次数控制。本文证明，在零特征域上固定第一因子的次数 $m\ge1$ 时，最小统一上界 $\tau(m,n)$ 随第二因子的次数 $n$ 线性增长。我们把若干被同一个非零幂消去的链接作线性组合，再对第一因子的次数归纳，从而控制匹配的大小。对于满足 $q^{r+1}=0$ 的二次式 $q$，我们证明其支撑的横截数至多为 $4r$，且对每个 $r$ 都能在 $\overline{\mathbb Q}$ 上取等。进一步得到 $\tau(2,n)\le6n+1$。证明允许无限底集，已用 Lean~4 形式化。
+\end{abstract}
+\noindent{\small\textbf{2020 年数学主题分类}\quad 05C65, 05C69, 13F55。\\
+\textbf{关键词}\quad 集合代数，横截集，匹配，零因子，幂零性。}
+
+\section{引言}
+设 $E$ 是任意集合，$\kk$ 是零特征域。一个 $d$ 次齐次式是在 $E$ 的所有 $d$ 元子集上取值于 $\kk$ 的函数，在其余有限子集上补零。式子 $f$ 的支撑 $\supp f$ 由使 $f$ 取非零值的集合组成。集合代数的乘法是不交卷积
+\begin{equation}\label{conv}
+ (fg)(S)=\sum_{I\subseteq S} f(I)g(S\setminus I).
+\end{equation}
+若一个点集与某集合族中的每个成员都有非空交，就称它为该集合族的横截集。用 $\tr(f)$ 和 $\tr(f,g)$ 分别表示 $\supp f$ 和 $\supp f\cup\supp g$ 的最小横截集大小。若不存在有限横截集，约定取值为 $\infty$。
+
+对正整数 $m,n$，定义 $\tau(m,n)$ 为在以下条件下 $\tr(f,g)$ 的最小统一上界
+\[
+ |E|\ge m+n,\qquad \deg f=m,\quad \deg g=n,\qquad f,g\ne0,\quad fg=0.
+\]
+此处同时遍历所有符合条件的底集 $E$ 和零特征域 $\kk$。由交换律，$\tau(m,n)=\tau(n,m)$。Pouzet 在证明 Cameron 关于轨道代数的猜想时，借助 Ramsey 理论证明了这个统一上界的存在性 \cite[定理~1.3]{Pouzet}。他还证明了 $\tau(1,n)=2n$ 并给出一般下界。本文确定了任一次数固定时该参数的增长阶。
+
+\newpage
+\subsection*{主要结果}
+递归定义两个整数序列
+\begin{equation}\label{rec}
+ M_0=A_0=0,\qquad M_d=2+dM_{d-1},\qquad A_d=dM_d+A_{d-1}\quad(d\ge1).
+\end{equation}
+\begin{theorem}\label{main}
+对所有正整数 $m,n$，有
+\[
+ (m+1)(n+1)-2\ \le\ \tau(m,n)\ \le\ A_m n .
+\]
+因此，对每个固定的 $m\ge1$，当 $n\to\infty$ 时有 $\tau(m,n)=\Theta_m(n)$。
+\end{theorem}
+下界来自 Pouzet \cite[引理~4.1]{Pouzet}。当 $d=1,2,3,4$ 时，$A_d$ 依次为 $2,14,74,402$。在 $d=1$ 时上下界一致，得到已知的精确值 \cite[定理~3.4]{Pouzet}。这里的常数随第一因子的次数迅速增大。Pouzet 在 \cite[第~1.3.1 节]{Pouzet} 中提到关于 $m+n$ 的统一二次上界是否可能成立，本文仍未解决这一问题。
+
+\begin{theorem}\label{quad}
+设整数 $r\ge0$。若二次式 $q$ 满足 $q^{r+1}=0$，则 $\tr(q)\le4r$。对每个 $r$，在任一含本原三次单位根的零特征域上，都存在定义在 $5r$ 个点上的二次式满足上述幂零条件，并且 $q^r\ne0$ 且 $\tr(q)=4r$。因此 $4r$ 是最小统一上界。
+\end{theorem}
+\begin{cor}\label{pair}
+对于每个正整数 $n$，有 $\tau(2,n)\le6n+1$。
+\end{cor}
+定理~\ref{quad} 处理单个二次式的支撑。推论处理两个可以不同的支撑，我们不主张其中的常数最优。对具体齐次式的各项上界均不要求底集 $E$ 满足大小限制。
+
+\subsection*{背景与思路}
+Pouzet 已经利用匹配构造横截集，并通过降次处理第二个支撑 \cite[引理~2.16 和~2.19]{Pouzet}。本文的主要估计直接控制第一个支撑中匹配的大小。先由 Khrulev 的系数检验 \cite[第~04 章，引理~2.1]{Khrulev} 得知，删去第二个支撑中的一个成员后，第一因子变成幂零式。Khrulev 在第~49 页讨论了横截集的有限性与其大小存在统一上界之间的区别。
+
+当每条边的权重都是一时，变量平方为零的代数中，幂的系数给出相应的匹配数乘以阶乘 \cite[命题~3.16]{ES}。一般权重会导致不同项相消。我们利用一个幂的消失，同时为许多链接找到同一个非零消去元，再将链接线性组合，保留预先指定的有限多个非零系数。舍去至多 $2n$ 条边后，使用一次这个论证就能使余下每条边的大小同时减一。对二次式，把同一操作用于极小覆盖中各点的私有边，就能得到精确上界。
+
+配套稿件 \cite{Cai} 讨论两个二次式和次数倍增，其中已有五点例子、$r=1$ 的情形及较弱的多项式估计。下文的证明独立于该稿的结论。
+
+\newpage
+\section{删除与链接的同时选取}\label{sec:links}
+式~\eqref{conv} 满足交换律和结合律。计算三个因子的乘积时，两种结合方式都对 $S$ 的全部有序不交三分解求和。单位元在 $\varnothing$ 上取一，在其余集合上取零。约定 $f^0=1$。次数为 $a,b$ 的两个齐次式相乘，其支撑仅可能包含大小为 $a+b$ 的集合，乘积为零时也满足这一点。
+
+固定有限集 $T\subseteq E$。对 $I\subseteq T$，称定义于 $E\setminus T$ 的有限子集上的函数 $f_I(U)=f(I\cup U)$ 为 $f$ 相对于 $T$ 的\emph{链接}。特别地，$f_\varnothing$ 表示删除 $T$ 后的限制。若 $f$ 为 $d$ 次式，则非零的 $f_I$ 次数为 $d-|I|$。将式~\eqref{conv} 中各项按第一因子的指标集与 $T$ 的交分类，得到
+\begin{equation}\label{link}
+ (fg)_J=\sum_{I\subseteq J} f_I g_{J\setminus I}\qquad(J\subseteq T).
+\end{equation}
+所以删除操作保持乘积和幂。删除 $T$ 后 $f$ 变为零，当且仅当 $T$ 是 $\supp f$ 的横截集。
+
+\begin{lemma}[系数检验 {\cite[第~04 章，引理~2.1]{Khrulev}}]\label{delete}
+设 $fg=0$，其中 $g$ 是 $n$ 次式且 $g(Y)\ne0$。令 $h$ 为 $f$ 在 $E\setminus Y$ 上的限制，则 $h^{n+1}=0$。此结论对任意域成立。
+\end{lemma}
+\begin{proof}
+取 $T=Y$，故 $h=f_\varnothing$。对 $J\subseteq Y$，按 $|J|$ 归纳证明 $h^{|J|+1}g_J=0$。若 $J=\varnothing$，结论就是将 $fg=0$ 限制在 $Y$ 外。否则在式~\eqref{link} 两端乘以 $h^{|J|}$。当 $I\ne\varnothing$ 时，因 $|J\setminus I|+1\le|J|$，对应项由归纳假设消失。因此只剩下 $I=\varnothing$ 的一项。最后取 $J=Y$。由齐次性，$|Y|=n$ 且 $g_Y$ 为非零标量 $g(Y)$，可以约去。
+\end{proof}
+
+\begin{lemma}[链接的同时选取]\label{combine}
+设 $h$ 的次数为 $d\ge1$且 $h^{r+1}=0$。固定有限集 $T$，令 $W=(h_\varnothing)^r$。给定 $E\setminus T$ 的有限多个有限子集 $R_j$，对每个 $j$ 都有 $x_j\in T$ 使 $h(R_j\cup\{x_j\})\ne0$。则存在 $d-1$ 次式 $L$，使 $LW=0$，并对所有 $j$ 同时满足 $L(R_j)\ne0$。
+\end{lemma}
+\begin{proof}
+在单点链接中，$r+1$ 个因子中恰有一个提供标记点 $i$，故对每个 $i\in T$ 有
+\begin{equation}\label{power}
+ 0=(h^{r+1})_{\{i\}}=(r+1)h_{\{i\}}W .
+\end{equation}
+由域的特征为零得 $h_{\{i\}}W=0$。令 $L=\sum_{i\in T}a_i h_{\{i\}}$。在 $L(R_j)$ 中，$a_{x_j}$ 的系数非零。初始令所有 $a_i=0$，依次满足各条件。处理下一条件时只改变 $a_{x_j}$。之前每个已满足的条件至多排除一个值，新条件也至多排除一个值，而域是无限的。此有限避让论证亦见 \cite[断言~4.3]{Pouzet}。标记点 $x_j$ 允许重复。
+\end{proof}
+
+这里的关键在于始终使用同一个 $T$。如果每次只删去当前链接对应的单点，不同等式中的限制幂就可能各不相同。统一删除后，链接的任意线性组合仍消去 $W$。下文将选取合适的 $T$，使 $W$ 在指定集合上的系数保持非零。
+
+\newpage
+\section{匹配大小的线性上界}
+支撑中的成员称为边，两两不交的一族边称为匹配。我们只计数有限匹配。即使底集 $E$ 无限，只要有限匹配的大小有上界，就存在一个大小最大的有限匹配，因为所有可实现的大小构成一个非空有界的非负整数集合。最大匹配中各边的并与每条非空边都相交。
+
+\begin{prop}\label{pack}
+设 $f,g$ 是次数分别为 $d,n$ 的非零齐次式，且 $fg=0$。则 $\supp f$ 中任一有限匹配 $\M$ 都满足 $|\M|\le M_dn$。
+\end{prop}
+\begin{proof}
+对 $d$ 归纳，归纳假设允许第二因子的次数 $n$ 任意。若任一因子的次数为零，由于非零标量不能消去非零式，题设中的零乘积对不存在。设 $d\ge1$，取 $g(Y)\ne0$ 并删除 $Y$。由于匹配中的边两两不交，至多 $n$ 条边与 $Y$ 相交。余下的边都属于删除后第一因子 $h$ 的支撑。
+
+由引理~\ref{delete} 有 $h^{n+1}=0$。取满足 $h^r\ne0$ 的最大整数 $r\le n$，再取 $X$ 使得 $h^r(X)\ne0$。于是
+\[
+ h^{r+1}=0,\qquad |X|=dr.
+\]
+若 $h=0$，则 $r=0$，没有剩余的边。否则，剩余的边中完全包含于 $X$ 的至多有 $r$ 条。对其余每条边 $D_j$，选取标记点并定义余集
+\[
+ x_j\in D_j\setminus X,\qquad R_j=D_j\setminus\{x_j\}.
+\]
+令 $T$ 为所有选出的 $x_j$ 构成的集合。由于各 $D_j$ 两两不交，每个 $R_j$ 都避开\emph{整个} $T$，且 $R_j$ 仍然两两不交。允许 $R_j$ 与 $X$ 相交。
+
+如果标记了至少一条边，就在 $E\setminus Y$ 上对 $h$ 应用引理~\ref{combine}，所有链接都相对于同一个集合 $T$ 取出。由于 $T\cap X=\varnothing$，公共消去元满足
+\[
+ W(X)=((h_\varnothing)^r)(X)=h^r(X)\ne0.
+\]
+引理给出 $L$，使 $LW=0$ 且对每个 $j$ 都有 $L(R_j)\ne0$。若 $d=1$，则 $L$ 是非零标量，与 $W\ne0$ 矛盾。若 $d\ge2$，所有 $R_j$ 非空且互异，因而构成 $\supp L$ 的匹配。由于 $L,W$ 的次数分别为 $d-1,dr$，归纳假设给出标记边数的上界 $M_{d-1}dr$。未标记任何边时此估计也成立。
+
+把与 $Y$ 相交的边、删除后完全包含于 $X$ 的边以及标记过的边的数量相加，得到
+\[
+ |\M|\le n+r+M_{d-1}dr\le (2+dM_{d-1})n=M_dn .\qedhere
+\]
+\end{proof}
+
+这里区分了完全包含于 $X$ 的边和仅与 $X$ 相交的边。对后一类边，只需在 $X$ 外选出一个点作标记，其余点全部保留。要保住非零系数 $W(X)$，只需保证标记点都避开 $X$。因此，必须单独计数的只有完全落在 $X$ 内的至多 $r$ 条边。
+
+\newpage
+\section{公共横截集与下界}
+\begin{lemma}[补全横截集]\label{complete}
+设 $f,g$ 满足命题~\ref{pack} 的假设，$T$ 是 $\supp f$ 的有限横截集。若 $g$ 在 $E\setminus T$ 上的限制 $g_\varnothing$ 非零，则存在非空的 $J\subseteq T$，使得 $f_J$ 是 $g_\varnothing$ 的非零消去元，且其次数严格小于 $d$。
+\end{lemma}
+\begin{proof}
+对原来的两个因子相对于 $T$ 取链接。因 $f\ne0$，任取其支撑中的一个成员，它与 $T$ 的交就给出了非零链接的指标。选取按包含关系极小的这样的 $J$。由 $f_\varnothing=0$ 知 $J\ne\varnothing$，并且对每个真子集 $I\subsetneq J$ 都有 $f_I=0$。式~\eqref{link} 给出 $f_Jg_\varnothing=0$。此处 $f_J$ 的次数为 $d-|J|$，且不可能为零。这正是 \cite[引理~2.16]{Pouzet} 中降次步骤的思路。
+\end{proof}
+
+\begin{proof}[定理~\ref{main} 上界的证明]
+对 $m$ 归纳，证明只要第一因子的次数 $d\le m$，则对任意底集，上界 $A_m n$ 均成立。$m=0$ 时没有符合条件的实例。若 $d<m$，用归纳假设和 $A_{m-1}\le A_m$ 即可。当 $d=m$ 时，由命题~\ref{pack}，$\supp f$ 的一个最大匹配中所有边的并 $T$ 是大小至多为 $mM_m n$ 的横截集。若 $g_\varnothing=0$，已经完成证明。否则由引理~\ref{complete} 和归纳假设，至多再取 $A_{m-1}n$ 个点就能截中 $\supp g$ 中所有与 $T$ 不交的成员。两部分合计至多使用 $(mM_m+A_{m-1})n=A_m n$ 个点。
+\end{proof}
+
+\begin{proof}[定理~\ref{main} 下界及增长阶的证明]
+我们为 Pouzet 的构造 \cite[引理~4.1]{Pouzet} 给出显式有理系数。取 $m$ 个互不相交的块 $B_i$，每块包含 $n$ 个红点和 $n$ 个蓝点。底集大小为 $2mn\ge m+n$。令 $x_v$ 为单点集 $\{v\}$ 的一次指示函数，取 $F_i=\sum_{v\in B_i}x_v$。在 $B_i$ 中，给含 $a$ 个红点和 $b$ 个蓝点的每个 $n$ 元集赋予权重 $(-1)^a a!b!$，由此定义 $G_i$，在其他集合上令其为零。
+
+$B_i$ 中任一 $(n+1)$ 元集都含有两种颜色。设其中有 $a+1$ 个红点和 $b+1$ 个蓝点，其在 $F_iG_i$ 中的系数为
+\[
+ (a+1)(-1)^a a!(b+1)!+(b+1)(-1)^{a+1}(a+1)!b!=0 .
+\]
+故取 $f=\prod_i F_i$ 和 $g=\sum_i G_i$ 即有 $fg=0$。第一个支撑由每块各取一点的所有选法组成，第二个支撑由完全落在某一块内的所有 $n$ 元集组成，两者都非空。公共横截集必须包含一个完整的块，并在每个其他块内至少取 $n+1$ 个点。这样选也已经足够，故
+\[
+ \tr(f,g)=2n+(m-1)(n+1)=(m+1)(n+1)-2 .
+\]
+这个值至少为 $2n$。结合上界即得所述增长阶。
+\end{proof}
+
+\newpage
+\section{幂零二次式的支撑}\label{sec:graph}
+二次式 $q$ 的支撑是 $E$ 上一个简单图的边集，其横截集正是这个图的顶点覆盖。我们从最高非零幂的支撑中取一个集合 $X$，先控制图在 $X$ 之外的部分。
+
+\begin{lemma}\label{linear}
+若一次式 $L$ 满足 $L^{k+1}=0$，则满足 $L(\{v\})\ne0$ 的点 $v$ 至多有 $k$ 个。
+\end{lemma}
+\begin{proof}
+对 $|S|=j$，按卷积公式有 $L^j(S)=j!\prod_{v\in S}L(\{v\})$，因为各点的每一种排列贡献的项都相同。取 $j=k+1$，此时阶乘非零。也可以取使某个 $L^s(Z)\ne0$ 的最大整数 $s\le k$。对于 $v\notin Z$，令 $T=\{v\}$ 并应用式~\eqref{power}，得到 $(s+1)L(\{v\})L^s(Z)=0$，所以非零坐标只能出现在 $Z$ 的 $s$ 个点上。
+\end{proof}
+
+\begin{lemma}\label{outside}
+设 $q^{s+1}=0$ 且 $q^s(X)\ne0$。令 $T,V$ 是 $E\setminus X$ 的两个不交有限子集。若每个 $v\in V$ 都有邻点在 $T$ 中，则 $|V|\le2s$。
+\end{lemma}
+\begin{proof}
+对每个 $v\in V$，选一个邻点 $x_v\in T$。令 $R_v=\{v\}$，应用引理~\ref{combine} 得到一次式 $L$，对每个 $v\in V$ 有 $L(\{v\})\ne0$，且
+\[
+ LW=0,\qquad W=(q_\varnothing)^s,\qquad W(X)=q^s(X)\ne0 .
+\]
+这里 $W$ 的次数为 $2s$。由引理~\ref{delete}，再删去 $X$ 后，$L$ 的限制的 $2s+1$ 次幂为零。所有选定的坐标仍然非零，由引理~\ref{linear} 知其个数至多为 $2s$。
+\end{proof}
+
+\begin{proof}[定理~\ref{quad} 上界的证明]
+选取满足 $q^s\ne0$ 的最大整数 $s\le r$，并取 $q^s(X)\ne0$，故 $|X|=2s$。若 $s=0$，则 $q=0$。令 $G$ 为支撑图在 $E\setminus X$ 上的诱导子图。
+
+对 $G$ 的任一有限匹配，每条边的一个端点放入 $T$，另一个端点放入 $V$。引理~\ref{outside} 给出匹配大小的上界 $2s$。于是 $G$ 存在有限顶点覆盖，取一个最大有限匹配的所有端点即可。
+
+删去冗余点，得到一个按包含关系极小的覆盖 $C$。对每个 $v\in C$，图 $G$ 都有一条边 $\{v,w_v\}$ 满足 $w_v\notin C$，否则 $C\setminus\{v\}$ 仍可覆盖 $G$。再次应用引理~\ref{outside}，此次取
+\[
+ V=C,\qquad T=\{w_v:v\in C\}.
+\]
+各 $w_v$ 可以重复。即使许多条私有边共用同一个邻点，第二次应用引理时计数的仍然是 $C$ 中各个互异的端点。由此得 $|C|\le2s$。点集 $X\cup C$ 覆盖 $\supp q$，其大小至多为 $2s+2s\le4r$。
+\end{proof}
+
+\newpage
+\subsection*{每个幂次的取等构造}
+\begin{proof}[定理~\ref{quad} 最优性的证明]
+在 $\kk$ 中取 $\omega$ 满足 $\omega^2+\omega+1=0$。在五个顶点 $0,1,2,3,4$ 上，取二次式 $p$，各边权重由下列矩阵的非对角元给出
+\begin{equation}\label{array}
+ \begin{pmatrix}
+ 0&1&1&1&1\\
+ 1&0&1&\omega&\omega^2\\
+ 1&1&0&\omega^2&\omega\\
+ 1&\omega&\omega^2&0&1\\
+ 1&\omega^2&\omega&1&0
+ \end{pmatrix}.
+\end{equation}
+在复数域上，该矩阵已见 Di\c{t}\u{a} \cite[式~(18)，取 $b=1$]{Dita}。另可参见 \cite[第~227 页]{JK} 中的循环阵列，以及 \cite{Cai} 中对该五点构造的应用。
+
+任取四点，$p^2$ 在该四点集上的系数，等于三个完美匹配各自的边权乘积之和的两倍。若四点中含有 $0$，三个乘积按某种顺序为 $1,\omega,\omega^2$。若四点集是 $\{1,2,3,4\}$，三个乘积为 $1,\omega^2,\omega^4$。由于 $\omega^3=1$，两种情形下的和都为零。故 $p^2=0$，同时十条边全都在支撑中。
+
+令底集 $E$ 为 $r$ 个五点块 $B_i$ 的不交并，在各块上取 $p$ 的副本 $p_i$，置 $q=\sum_i p_i$。幂展开中凡重复使用某个块的项都为零，所以
+\[
+ q^{r+1}=0,\qquad q^r(S)=r!\prod_{i=1}^r p_i(S\cap B_i).
+\]
+若 $S$ 恰好从每个块选两个点，则后一系数非零。每个完全图都至少需要四个点才能覆盖，而四个点已经足够。因此 $\tr(q)=4r$。在 $r=0$ 时，空和为零，其零次幂为单位元。所有 $r$ 都可使用同一个域 $\kk=\overline{\mathbb Q}$。
+\end{proof}
+
+\subsection*{与永久秩研究的联系}
+在有限二部图的情形，相近的问题可用二次式 $\sum a_{ij}x_i y_j$ 的系数矩阵 $(a_{ij})$ 表述。矩阵的项秩是其非零元位置所确定的最大匹配大小。永久秩是具有非零永久式的方阵子矩阵的最大阶数。这一方向的研究通过判断哪些方阵子矩阵的加权完美匹配之和非零，考察二部支撑上的相消现象。
+
+在零特征情形，Shader 不等式断言项秩至多为永久秩的两倍。其表述见 \cite[猜想~2.3.1]{HM} 和 \cite[L4.2]{Yu}。Davis \cite[Consequences]{Davis} 从加权永久式定理推出这一不等式。另见 Wu 与 Yang \cite[定理~1.2--1.3]{WY}。本文的证明无须使用永久式估计，直接处理任意支撑图的顶点覆盖。式~\eqref{array} 的取等构造中含有三角形。
+
+\newpage
+\section{一个因子为二次式的零乘积}
+覆盖第一个支撑后，只需再截中第二个支撑尚未被覆盖的成员。在降次得到的零乘积对中，即使一次因子的支撑有 $2n$ 个点，截中另一因子的支撑也至多需要 $n+1$ 个点。
+
+\begin{lemma}\label{tail}
+设 $L$ 是非零一次式，$G$ 是非零 $n$ 次式，且 $LG=0$。则 $\tr(G)\le n+1$。
+\end{lemma}
+\begin{proof}
+记 $U=\{v:L(\{v\})\ne0\}$。由定理~\ref{main} 中对具体齐次式的一次情形可知 $U$ 有限，因为每个公共横截集都必须包含 $U$。若 $|U|\le n+1$，取全部 $U$。若 $G$ 的一个支撑成员 $Y$ 与 $U$ 不交，则对任一 $v\in U$，以下系数非零，
+\[
+ (LG)(Y\cup\{v\})=L(\{v\})G(Y).
+\]
+这与 $LG=0$ 矛盾。若 $|U|>n+1$，从 $U$ 中任选 $n+1$ 个点。倘若 $G(Y)\ne0$ 且 $Y$ 避开这些点，则由引理~\ref{delete}，将 $L$ 限制在 $Y$ 外后，其 $n+1$ 次幂为零。然而所选的点仍是非零坐标，与引理~\ref{linear} 矛盾。
+\end{proof}
+
+\begin{proof}[推论~\ref{pair} 的证明]
+设 $fg=0$，两个非零因子的次数分别为 $2,n$。取 $g(Y)\ne0$。由引理~\ref{delete}，将 $f$ 限制在 $Y$ 外后，其 $n+1$ 次幂为零。根据定理~\ref{quad}，至多用 $4n$ 个点即可覆盖该限制的支撑。加上 $Y$，便得到 $\supp f$ 的一个横截集 $T$，其大小至多为 $5n$。
+
+若 $g$ 在 $T$ 外的限制 $G$ 非零，引理~\ref{complete} 给出原来的 $f$ 的一个非零链接，它消去 $G$。该链接的次数小于二又不可能为零，因此是一次式。由引理~\ref{tail}，至多再选 $n+1$ 个点就足够了。两种情形下均有 $\tr(f,g)\le5n+(n+1)$。
+\end{proof}
+
+\section*{形式化验证}
+补充材料包含 Lean~4 证明和可复现的验证脚本。形式化工程直接将参数定义为满足覆盖性质的最小自然数，由线性界本身保证其存在。下界证明采用有理系数。在取等证明中，代码将 $r$ 个点上系数全为一的一次式中的每个变量替换为一个五点二次式。这个代换实现了上文的不交块求和，并保持卷积幂。
+
+工程使用 Lean~4.35.0 和锁定版本的 mathlib。从空构建目录开始编译，将警告视为错误，全部 28 个工程模块均通过内核重放。110 项公开定理的公理依赖报告中，除无公理依赖的情况外，仅涉及标准基础公理 \id{propext}、\id{Classical.choice} 和 \id{Quot.sound}。文献史比较不属于形式化陈述。
+
+\newpage
+\section*{补充材料索引}
+以下声明均位于命名空间 \id{Pouzet} 内。文件 \id{verification/Audit.lean} 输出主要定义和定理的类型签名。
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+论文中的结论 & Lean 声明\\
+\midrule
+引理 \ref{delete} 和 \ref{combine} & \id{SA.annihilator\_at}, \id{SA.combineLinks}\\
+命题 \ref{pack} 和引理 \ref{complete} & \id{SA.packing}, \id{SA.completionLink}\\
+定理 \ref{main} & \id{linearOrder}, \id{linearTheta}\\
+引理 \ref{linear} 和 \ref{outside} & \id{SA.linearNilMatching}, \id{SA.outsideCount}\\
+定理 \ref{quad} 的上界与取等构造 & \id{quadUpper}, \id{Scale.blocksSharp}\\
+定理 \ref{quad} 的最小统一界 & \id{exactQuadratic}\\
+引理 \ref{tail} 和推论 \ref{pair} & \id{SA.linearTail}, \id{linearQuadratic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{人工智能使用声明}
+OpenAI 的 ChatGPT 和 Codex 智能体实质参与了数学推导，包括同时选取链接的方法和二次式上界的证明。它们还协助检索文献、批判性审读、起草与翻译论文、编写和调试 Lean 证明以及执行验证。内核验证仅针对形式化命题，不能认定首创性，也不构成独立的人工同行评议。
+\begingroup
+\renewcommand{\baselinestretch}{1.01}\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{Cai} E. Cai, \emph{Transversals of zero products in the set algebra}, unpublished companion manuscript, 2026.
+\bibitem{Davis} C. Davis, \href{https://itsdavis.com/solved-conjectures/results/saxton-yu/proof/}{A logarithmic period for the Saxton--Yu permanent conjecture}, online proof, 14 December 2026. Written argument credited to OpenAI Codex.
+\bibitem{Dita} P. Di\c{t}\u{a}, Complex Hadamard matrices from Sylvester inverse orthogonal matrices, \emph{Open Syst. Inf. Dyn.} \textbf{16} (2009), 387--405. \href{https://arxiv.org/abs/0901.0982v3}{arXiv:0901.0982v3}.
+\bibitem{ES} S. Ewing and G. S. Staples, Zeon and idem-Clifford formulations of hypergraph problems, \emph{Adv. Appl. Clifford Algebras} \textbf{32} (2022), Art.~61. \doi{10.1007/s00006-022-01242-y}.
+\bibitem{HM} K. Hassani Monfared, \href{https://www.researchgate.net/publication/263083776_On_the_Permanent_Rank_of_Matrices}{\emph{On the Permanent Rank of Matrices}}, M.S. thesis, University of Wyoming, 2011.
+\bibitem{JK} D. Jungnickel and H. Kharaghani, \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/170}{Balanced generalized weighing matrices and their applications}, \emph{Le Matematiche} \textbf{59} (2004), 225--261.
+\bibitem{Khrulev} O. Khrulev, Fourteen problems of Cameron and collaborators, \href{https://aixiv.online/pdf/2612.08528}{aiXiv 2612.08528}, v6, 21 December 2026, Ch.~04, Strong integrality of orbit algebras, 43--51.
+\bibitem{Pouzet} M. Pouzet, When is the orbit algebra of a group an integral domain? Proof of a conjecture of P.~J. Cameron, \emph{RAIRO Theor. Inform. Appl.} \textbf{42} (2008), 83--103. \doi{10.1051/ita:2007054}.
+\bibitem{WY} H. Wu and N. Yang, Proof of the weighted permanent conjecture, \href{https://arxiv.org/abs/2612.29378v2}{arXiv:2612.29378v2}, 24 December 2026.
+\bibitem{Yu} Y. Yu, The permanent rank of a matrix (Part Two), preprint, 2 March 2026. \doi{10.20944/preprints202603.0035.v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
